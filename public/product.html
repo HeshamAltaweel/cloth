@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — VLTG</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">VLT<span>G</span></a>
+  <ul class="nav-links">
+    <li><a href="/" class="nav-link">All</a></li>
+    <li><a href="/?cat=hoodies" class="nav-link">Hoodies</a></li>
+    <li><a href="/?cat=t-shirts" class="nav-link">T-Shirts</a></li>
+    <li><a href="/?cat=jackets" class="nav-link">Jackets</a></li>
+    <li><a href="/?cat=accessories" class="nav-link">Accessories</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-theme" id="themeToggle" title="Toggle dark/light mode">🌙</button>
+  </div>
+</nav>
+
+<div class="product-detail" id="productDetail">
+
+  <!-- BREADCRUMB -->
+  <nav class="breadcrumb" id="breadcrumb">
+    <a href="/">Home</a>
+    <span class="breadcrumb-sep">›</span>
+    <span id="breadCat">...</span>
+    <span class="breadcrumb-sep">›</span>
+    <span id="breadName">...</span>
+  </nav>
+
+  <div class="detail-grid" id="detailGrid">
+    <!-- LOADING -->
+    <div class="skeleton" style="aspect-ratio:3/4; border-radius:16px;"></div>
+    <div>
+      <div class="skeleton skeleton-line" style="height:18px; width:30%; margin-bottom:16px;"></div>
+      <div class="skeleton skeleton-line" style="height:48px; width:80%; margin-bottom:8px;"></div>
+      <div class="skeleton skeleton-line" style="height:48px; width:60%; margin-bottom:24px;"></div>
+      <div class="skeleton skeleton-line" style="height:24px; width:40%; margin-bottom:32px;"></div>
+      <div class="skeleton skeleton-line" style="height:14px; margin-bottom:8px;"></div>
+      <div class="skeleton skeleton-line" style="height:14px; margin-bottom:8px;"></div>
+      <div class="skeleton skeleton-line" style="height:14px; width:70%; margin-bottom:32px;"></div>
+    </div>
+  </div>
+
+  <!-- RELATED -->
+  <div style="margin-top: 80px;">
+    <div class="section-header">
+      <div>
+        <div class="section-label">More Like This</div>
+        <h2 class="section-title">Related Products</h2>
+      </div>
+    </div>
+    <div class="product-grid" id="relatedGrid" style="padding:0;"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 VLTG. All rights reserved.</span>
+    <a href="/admin.html" style="font-size:13px; color: var(--text-3);">Admin</a>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script src="/js/product.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VLTG — Premium Streetwear</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">VLT<span>G</span></a>
+  <ul class="nav-links">
+    <li><a href="/" class="nav-link active" data-cat="all">All</a></li>
+    <li><a href="/?cat=hoodies" class="nav-link" data-cat="hoodies">Hoodies</a></li>
+    <li><a href="/?cat=t-shirts" class="nav-link" data-cat="t-shirts">T-Shirts</a></li>
+    <li><a href="/?cat=jackets" class="nav-link" data-cat="jackets">Jackets</a></li>
+    <li><a href="/?cat=accessories" class="nav-link" data-cat="accessories">Accessories</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" placeholder="Search..." id="searchInput">
+    </div>
+    <button class="btn-theme" id="themeToggle" title="Toggle dark/light mode">🌙</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="heroSection">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-tag fade-up">
+        <span>⚡</span> New Collection 2025
+      </div>
+      <h1 class="hero-title fade-up delay-1">
+        Wear The<br><em>Dark Side</em>
+      </h1>
+      <p class="hero-sub fade-up delay-2">
+        Premium streetwear crafted for those who move in shadows. Heavyweight fabrics, minimalist design, maximum impact.
+      </p>
+      <div class="hero-ctas fade-up delay-3">
+        <a href="#products" class="btn-primary">Shop Now →</a>
+        <a href="/?cat=hoodies" class="btn-ghost" id="hoodiesHeroCta">Explore Hoodies</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-up delay-2">
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=800&q=80" alt="Featured Hoodie" loading="lazy">
+      </div>
+      <div class="hero-float-card">
+        <div class="float-label">New Arrivals</div>
+        <div class="float-value">12 Items</div>
+      </div>
+      <div class="hero-float-card">
+        <div class="float-label">Free Shipping</div>
+        <div class="float-value green">Over $75</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <!-- JS fills this -->
+  </div>
+</div>
+
+<!-- HOODIES SPOTLIGHT -->
+<div class="hoodies-spotlight" id="hoodiesSection">
+  <div class="spotlight-inner">
+    <div class="spotlight-text">
+      <div class="section-label">★ Featured Category</div>
+      <h2 class="spotlight-title">Hoodies<br>Redefined.</h2>
+      <p class="spotlight-desc">From oversized silhouettes to cropped fits, every hoodie is made from 400gsm premium fleece. Built to last, designed to impress.</p>
+      <div class="spotlight-stats">
+        <div class="stat-item">
+          <div class="stat-num" id="hoodieCount">—</div>
+          <div class="stat-label">Styles</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">400g</div>
+          <div class="stat-label">GSM Fleece</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Comfort</div>
+        </div>
+      </div>
+      <a href="/?cat=hoodies" class="btn-primary" id="shopHoodies">Shop Hoodies →</a>
+    </div>
+    <div class="spotlight-grid" id="spotlightGrid">
+      <!-- JS fills this -->
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div id="products" style="padding-top: 40px;">
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <button class="filter-pill active" data-filter="all">All Products</button>
+    <button class="filter-pill" data-filter="hoodies">Hoodies</button>
+    <button class="filter-pill" data-filter="t-shirts">T-Shirts</button>
+    <button class="filter-pill" data-filter="jackets">Jackets</button>
+    <button class="filter-pill" data-filter="accessories">Accessories</button>
+    <select class="sort-select" id="sortSelect">
+      <option value="">Sort: Featured</option>
+      <option value="newest">Newest</option>
+      <option value="price_asc">Price: Low → High</option>
+      <option value="price_desc">Price: High → Low</option>
+    </select>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="product-grid" id="productGrid">
+    <!-- Skeletons -->
+    ${Array(8).fill(`
+      <div class="skeleton-card">
+        <div class="skeleton skeleton-img"></div>
+        <div class="skeleton-body">
+          <div class="skeleton skeleton-line short"></div>
+          <div class="skeleton skeleton-line"></div>
+          <div class="skeleton skeleton-line short"></div>
+        </div>
+      </div>
+    `).join('')}
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div class="newsletter-inner">
+    <div>
+      <h2 class="newsletter-title">Stay in the Loop.</h2>
+      <p class="newsletter-sub">New drops, exclusive discounts, and early access. No spam, just heat.</p>
+    </div>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" class="newsletter-input" placeholder="your@email.com">
+      <button class="btn-primary" type="submit" onclick="showToast('You\'re in! 🎉', 'success')">Subscribe</button>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">VLT<span>G</span></div>
+      <p class="footer-desc">Premium streetwear for those who refuse to blend in. Dark by default. Bold by nature.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="/?cat=hoodies">Hoodies</a></li>
+        <li><a href="/?cat=t-shirts">T-Shirts</a></li>
+        <li><a href="/?cat=jackets">Jackets</a></li>
+        <li><a href="/?cat=accessories">Accessories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Twitter/X</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 VLTG. All rights reserved.</span>
+    <a href="/admin.html" style="font-size:13px; color: var(--text-3);">Admin</a>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>
